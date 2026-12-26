@@ -81,7 +81,7 @@ def inspect(root, host):
     build = section("scripts").get("build")
     if not isinstance(build, str) or not build.strip():
         warn('No build script. The usual entry under scripts is "build": "astro build".')
-    elif "astro build" not in build:
+    elif build.strip() != "astro build":
         warn("Custom build script. Confirm it makes the site before changing it.")
     else:
         print("Found a build script that calls Astro.")
@@ -95,7 +95,7 @@ def inspect(root, host):
     print("2. Is there a homepage?")
     cfg = next((read(root / n) for n in CONFIGS if (root / n).is_file()), "")
     server = setting(cfg, "output") in ("server", "hybrid")
-    custom = setting(cfg, "outDir") not in (None, "dist", "./dist", "dist/", "./dist/")
+    custom = (isinstance(build, str) and "--outDir" in build) or setting(cfg, "outDir") not in (None, "dist", "./dist", "dist/", "./dist/")
     if server or custom or re.search(r'\b(adapter|outDir|srcDir)\s*:', cfg):
         warn("Possible adapter, server or custom paths. Confirm the actual output in the build log. Keep your current settings.")
         custom = True

@@ -1,6 +1,6 @@
 # Get one page online
 
-**Already have a broken site?** Start below. Keep your project and any commands you got working.  
+**Already have a broken site?** [Find your error message or symptom](ERRORS.md). Keep your project and any commands you got working.\
 **Starting fresh?** [Make a new site](#new) in your browser. No terminal required.  
 **Already published?** [Change a sentence](#edit) · [FAQ](#faq) · [Optional Python tools](#tools)
 
@@ -8,7 +8,7 @@
 
 1. Open [Cloudflare](https://dash.cloudflare.com/) → **Workers & Pages** → your project. Copy the live address Cloudflare gives you. Open it in a private window. Keep the part through `.pages.dev` or `.workers.dev` and remove everything after it. That tests the front door.
 2. In GitHub, open the project, choose the branch you edited and click the file you changed. Are your words there? If you edited on your computer, **commit** saves a revision there. **Push** sends it to GitHub. In GitHub Desktop, click **Push origin** if offered.
-3. Find the short code beside that change in GitHub’s commit history, like `a81c2de`. In Cloudflare, look for the same code under **Builds** (Workers) or **Deployments** (Pages). A green check for yesterday’s change tells you nothing about today’s.
+3. Find the short code beside that change in GitHub’s commit history, like `a81c2de`. In Cloudflare, look for the same code under **Deployments → View Build History** (Workers) or **Deployments** (Pages). A green check for yesterday’s change tells you nothing about today’s.
 
 | What you find | What to do |
 |---|---|
@@ -71,9 +71,8 @@ If you see **Build output directory** instead of **Deploy command**, you’re on
 2. For your first test, add a sentence you’ll recognize, like “I made this on Saturday.” Click **Commit changes**, give the change a short name and confirm on the production branch. If GitHub requires a pull request, merge it before expecting a live change.
 3. Watch for that change in Cloudflare. After it succeeds, refresh your bookmarked address and find the sentence. Remove it the same way.
 
-**That’s the whole routine.** Next time, start at step 3. Edits you make on GitHub won’t update the ZIP on your computer.
+**That’s the whole routine.** Next time, open home.txt on GitHub and click the pencil again. Edits you make on GitHub won’t update the ZIP on your computer.
 
-<a id="faq"></a>
 
 ## FAQ
 
@@ -99,7 +98,7 @@ If you see `output: 'server'`, a custom `outDir`, or a server entry point, your 
 
 ### The new change failed. Which line matters?
 
-On Pages, open **Deployments → View details → Build log**. On Workers, open **Builds** and select the failed attempt. Scroll up from the bottom past “command exited” to the first error that names a file, version or missing setting.
+On Pages, open **Deployments → View details → Build log**. On Workers, open **Deployments → View Build History** and select the failed attempt. [Look up the error](ERRORS.md). Scroll up from the bottom past “command exited” to the first error that names a file, version or missing setting.
 
 | Words in the log | First thing to check |
 |---|---|

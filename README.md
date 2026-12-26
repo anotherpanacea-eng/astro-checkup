@@ -1,10 +1,23 @@
 # Astro Checkup
 
-**Your site worked yesterday. Today it says 404.** Start here before changing Cloudflare settings or rebuilding your site from scratch.
+**What do you see in Cloudflare?** Pick the closest match. You can do all of these checks in your browser, with your repository private.
 
-[Download the kit](https://github.com/anotherpanacea-eng/astro-checkup/archive/refs/heads/main.zip) · [Troubleshoot without Python](GUIDE.md) · [Start a new website](GUIDE.md#new)
+| What happened | Where to start |
+|---|---|
+| It says **Success**, but I get **404** | [Check whether Cloudflare published the homepage](ERRORS.md#homepage) |
+| It says **Failed** | [Find the line that explains why](ERRORS.md#log) |
+| I have an error message | [Look up the words in the error directory](ERRORS.md) |
+| I saved a change. Nothing happened. | [Find out whether Cloudflare got the change](ERRORS.md#missing) |
+| I still see yesterday's version | [Compare the preview with the live page](ERRORS.md#stale) |
+| My homepage works. One link or image doesn't. | [Check the path](ERRORS.md#path) |
+| It works on Cloudflare’s address but fails on mine | [Check the domain](ERRORS.md#domain) |
+| Someone told me to change a command | [Compare the Pages and Workers settings](ERRORS.md#settings) |
 
-## Check a site you already have
+**If you only changed a sentence**, [here’s how the site can break anyway](ERRORS.md#why).
+
+[Start a new site](GUIDE.md#new) · [FAQ](GUIDE.md#faq) · [Ask for help without sharing the repo](ERRORS.md#help) · [Download the kit](https://github.com/anotherpanacea-eng/astro-checkup/archive/refs/heads/main.zip)
+
+## Optional Python check for an existing site
 
 You can keep the source private. **diagnose.py** reads local project files, prints its findings and stops. No install beyond Python 3.9+, no GitHub login for the checker, no uploads, no build, no writes to the site. Keep it outside your project.
 
@@ -22,7 +35,7 @@ You can keep the source private. **diagnose.py** reads local project files, prin
 
 For example, “Local dist exists without index.html” means there’s a folder of finished pages, but the usual homepage is missing. An entirely absent dist folder is normal in a GitHub download. Cloudflare builds its own copy.
 
-**No flags and still broken?** Check the branch and short commit code on GitHub against Cloudflare’s live deployment. Then test the Cloudflare address separately from your own domain. [Walk through the checks](GUIDE.md#my-site-broke-where-do-i-look-first).
+**No flags and still broken?** Check the branch and short commit code on GitHub against Cloudflare’s live deployment. Then test the Cloudflare address separately from your own domain. [Walk through the checks](ERRORS.md#stale).
 
 ### What stays private
 

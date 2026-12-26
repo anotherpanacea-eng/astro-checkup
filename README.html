@@ -1,17 +1,170 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>First website | README and FAQ</title>
-<style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Astro Checkup | Cloudflare error directory and FAQ</title><style>
 body{font:17px/1.55 system-ui,sans-serif;color:#193833;background:#fffcf6;max-width:47rem;margin:4rem auto;padding:0 5%}h1,h2,h3{line-height:1.18;letter-spacing:-.03em}h1{font:700 2.8em/1.05 Georgia,serif}h2{border-top:3px solid #b44a28;padding-top:1em;margin-top:2em}h3{margin-top:2em}a{color:#006761;text-underline-offset:3px}li{margin:.55em 0}table{border-collapse:collapse;font-size:.92em;width:100%}td,th{padding:.65em;text-align:left;vertical-align:top;border-bottom:1px solid #b7c9bf;overflow-wrap:anywhere}th{background:#173933;color:white}code,pre{background:#f2ede2;padding:.1em .2em;overflow-wrap:anywhere}pre{padding:1em;white-space:pre-wrap}pre code{padding:0}col{width:auto!important}html{scroll-padding-top:1rem}@media print{body{margin:0;font-size:11pt}tr,h3,h2{break-inside:avoid}h3,h2{break-after:avoid}}
 </style>
-<body><p><strong>Checking an existing site?</strong> Open README.md for the offline diagnostic, or follow the manual checks below.</p>
+<body><nav><a href="#new">Start a new site</a> · <a href="#faq">FAQ</a> · <a href="#tools">Optional Python tools</a></nav><h1 id="what-do-you-see-in-cloudflare">What do you see in Cloudflare?</h1>
+<p><strong>Have an error message?</strong> Press Ctrl+F on Windows or Command+F on a Mac. On a phone, use Find on Page in your browser menu. Search for a few distinctive words like <code>entry-point</code>. Leave out names, numbers and timestamps. You can keep the whole log private.</p>
+<p><strong>No error message?</strong> Choose what happened.</p>
+<ul>
+<li><a href="#homepage">It says Success, but I get 404</a></li>
+<li><a href="#path">The homepage works, but another page or image is missing</a></li>
+<li><a href="#domain">The Cloudflare link works, but my domain doesn’t</a></li>
+<li><a href="#missing">I saved a change and nothing happened</a></li>
+<li><a href="#stale">The old page is still there</a></li>
+<li><a href="#log">It says Failed. Where’s the actual error?</a></li>
+<li><a href="#settings">Which settings should I be looking at?</a></li>
+<li><a href="#why">I only changed a sentence. How could it break?</a></li>
+<li><a href="#help">I still need help</a></li>
+</ul>
+<h2 id="where-to-look">Where to look</h2>
+<p>Open the <a href="https://dash.cloudflare.com/">Cloudflare dashboard</a> → <strong>Workers &amp; Pages</strong> → your project. The address Cloudflare gave you tells you which instructions to use. If you only know your own domain, look for the product label in the project list.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>What you have</th>
+<th>Where to see what happened</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Pages</strong> · address ends in pages.dev</td>
+<td><strong>Deployments → View details → Build log</strong> for the change you made</td>
+</tr>
+<tr class="even">
+<td><strong>Worker</strong> · address ends in workers.dev</td>
+<td><strong>Deployments → View Build History</strong> near the bottom → choose the attempt. If you see <strong>Builds</strong>, open it directly.</td>
+</tr>
+</tbody>
+</table>
+<p>A <strong>build</strong> turns the files you edit into finished pages. A <strong>deployment</strong> makes a version available. <strong>Production</strong> means the version visitors normally see. <strong>Preview</strong> means a separate test address.</p>
+<p><a id="homepage"></a></p>
+<h2 id="success-but-the-homepage-says-404">Success, but the homepage says 404</h2>
+<p>404 means the address you opened has no page there. A successful upload can still contain the wrong files.</p>
+<ol type="1">
+<li>Open the project's <strong>production</strong> link in a private window. Try just the address through <code>.dev</code>, with nothing after it. Use the address Cloudflare shows you, not one you guessed. If that works, check <a href="#path">one broken link</a> or <a href="#domain">your domain</a>.</li>
+<li>In GitHub, open the version of the site you meant to publish. Click <strong>src → pages</strong>. For a simple Astro homepage, look for <strong>index.astro</strong> or <strong>index.md</strong> in lowercase. If the only file is <strong>hello.astro</strong>, try adding <code>/hello/</code> to the address. If it opens, you found the page! To keep that address and add a homepage, create a separate <strong>index.astro</strong> in the same folder.</li>
+<li>If the homepage file is there, look in the build log for <code>index.html</code>. A line like <code>/index.html</code> is evidence that Astro made the homepage. The finished folder usually isn't on GitHub. Don't upload it by hand.</li>
+<li>If Astro made the page, check <a href="#settings">which folder Cloudflare published</a>. If you see no evidence of a homepage, check the selected branch and starting folder before editing any commands.</li>
+</ol>
+<p><strong>Check your fix</strong> by opening the same production address after the new attempt succeeds. If the site generates pages when someone visits, or deliberately lives under a path like <code>/blog/</code>, a missing static index alone tells you very little.</p>
+<p><a id="path"></a></p>
+<h2 id="one-page-or-picture-gives-404">One page or picture gives 404</h2>
+<p>Open the broken address directly. Compare every capital letter with GitHub. For example, a picture at <code>public/Cat.jpg</code> normally appears at <code>/Cat.jpg</code>. Both <code>/cat.jpg</code> and <code>/public/Cat.jpg</code> can fail. If the direct address works, correct the link on the page. If the file is missing on GitHub, upload it to the right folder first.</p>
+<p><a id="domain"></a></p>
+<h2 id="my-own-domain-fails">My own domain fails</h2>
+<p>If the production link works, leave the build alone. In Cloudflare, check <strong>Custom domains</strong> for Pages or <strong>Settings → Domains &amp; Routes</strong> for a Worker. Look for the exact address and its status. <code>www.example.com</code> and <code>example.com</code> are separate names. If only one works, check whether both are listed. If you see Pending, follow the verification instructions there. Keep existing DNS records until you understand what they serve.</p>
+<p><a id="missing"></a></p>
+<h2 id="no-build-appeared-after-my-change">No build appeared after my change</h2>
+<p>Open the file on GitHub. Are your new words there?</p>
+<ul>
+<li><strong>No.</strong> If you used the GitHub website, check that you confirmed <strong>Commit changes</strong>. If you used GitHub Desktop, look for <strong>Commit</strong> and then <strong>Push origin</strong>. A commit records a version. Push sends it to GitHub.</li>
+<li><strong>Yes.</strong> Note the branch name above the files and the short code beside your change in the commit history. Find that code in Cloudflare's build history. If it’s absent, check which repository and production branch Cloudflare watches. Check automatic builds and any rules limiting which folders trigger a build. If your change is in a pull request, it may still be waiting to be merged.</li>
+</ul>
+<p>If Cloudflare says it cannot access the repository, see <a href="#access">repository access</a>. Changing the build command won’t make a missing attempt appear.</p>
+<p><a id="stale"></a></p>
+<h2 id="success-but-i-see-old-text">Success, but I see old text</h2>
+<p>Compare the short code for your change with the code on the <strong>live production deployment</strong>. A newer preview or a failed attempt can leave the old page live. Open the successful attempt’s own link if available. If that has the new text, compare the branch and address with production. If production is current in a private window only, refresh the original tab. If only your custom domain is stale, <a href="#domain">check its destination</a> before clearing caches.</p>
+<p><a id="log"></a></p>
+<h2 id="failed-exit-code-1-command-exited-build-failed">Failed · exit code 1 · command exited · build failed</h2>
+<p>These lines tell you the job stopped. Scroll <strong>up</strong> from the last line to the nearest block of errors. Look for a filename, a folder, or words like <code>not found</code>. Start with the first specific error in that block.</p>
+<p>For example, if you see <strong>Missing script: build</strong> and then <strong>exit code 1</strong>, search this page for <strong>Missing script</strong>. Changing the exit code won't fix it.</p>
+<h2 id="error-message-directory">Error message directory</h2>
+<p>Wording varies. Match a fragment. Before changing a setting, take a screenshot for yourself. Change one thing, then check the next attempt. A GitHub edit usually triggers one automatically. For a dashboard change, use <strong>Retry build</strong> or <strong>Retry deployment</strong> on the intended revision if needed.</p>
+<p><a id="access"></a></p>
+<h3 id="repository-not-found-failed-to-clone-authentication-failed">Repository not found · failed to clone · authentication failed</h3>
+<p>Cloudflare may not have been able to get the files. Check that the linked GitHub owner and project name are correct. In GitHub, open <strong>Settings → Applications → Installed GitHub Apps</strong> and check the Cloudflare app’s repository access. An organization owner may need to do that. Keep the repo private. If the log mentions a <em>build token</em>, see below instead.</p>
+<h3 id="enoent-could-not-read-package.json-no-such-file-or-directory">ENOENT · could not read package.json · no such file or directory</h3>
+<p>Look at the filename at the end of the message. If it’s <strong>package.json</strong>, open GitHub. How many folders did you click to reach that file? None means the repository root. If you opened <strong>website</strong> first, the starting folder is usually <code>website</code>. See <a href="#settings">settings</a>. If the message names a different file, look for that exact spelling in GitHub.</p>
+<h3 id="missing-script-build">Missing script: build</h3>
+<p>Cloudflare found a package.json, but the command it tried isn’t listed there. Open that file on GitHub and look for <strong>scripts</strong>, then <strong>build</strong>. A simple Astro project usually has <code>"build": "astro build"</code> inside scripts. If it’s already there, check whether Cloudflare started in another folder. If the file has a different command, check the project’s own instructions before adding one.</p>
+<h3 id="astro-not-found-cannot-find-package-astro-command-not-found">astro: not found · cannot find package 'astro' · command not found</h3>
+<p>Check which program the message names. For Astro, look for <strong>astro</strong> in the dependencies or devDependencies of package.json. Look earlier in the log for an installation failure. If you find one, address it first. Installing something on your laptop won't install it on Cloudflare.</p>
+<h3 id="ebadengine-unsupported-engine-requires-node.js">EBADENGINE · unsupported engine · requires Node.js</h3>
+<p>Node runs Astro during the build. Find the <strong>required</strong> version and the <strong>current</strong> version in the log. A warning alone may be harmless. If the build stopped over the version, choose a supported version in Cloudflare’s <strong>build</strong> settings using <code>NODE_VERSION</code>. Check any existing .node-version or .nvmrc file too. This kit works with Node 24.24.0. Other projects can differ.</p>
+<h3 id="npm-ci-lockfile-out-of-date-err_pnpm_outdated_lockfile">npm ci · lockfile out of date · ERR_PNPM_OUTDATED_LOCKFILE</h3>
+<p>The list of requested tools and the saved list of exact versions may disagree. Check the last GitHub change for <strong>package.json</strong> and the matching lockfile, such as <strong>package-lock.json</strong>. If someone changed dependencies, ask them to commit both matching files using the project’s usual package manager. Keep the lockfile. A line mentioning npm ci by itself is routine.</p>
+<h3 id="could-not-resolve-module-not-found-failed-to-resolve-import">Could not resolve · module not found · failed to resolve import</h3>
+<p>If the missing name starts with a dot or slash, check that the file exists in GitHub, including capitals. If it’s a package name, look for it in package.json. If the message gives a file and line number, start with that file’s <strong>History</strong> on GitHub.</p>
+<h3 id="syntax-error-unexpected-token-expected-closing-tag">Syntax error · unexpected token · expected closing tag</h3>
+<p>Open the named file and check the indicated line and the one above. Look for a missing quote, bracket or closing tag. For example, a literal opening brace in an Astro page can start a code expression. Compare the edit with the last working version before changing Cloudflare.</p>
+<h3 id="output-directory-not-found-directory-does-not-exist-no-such-directory">Output directory not found · directory does not exist · no such directory</h3>
+<p>Find the folder Astro says it built in the log. Compare its last part with the <a href="#settings">published folder</a>. If Astro never finished, fix the earlier error first. Creating an empty folder can leave you with a successful upload and a 404.</p>
+<h3 id="missing-entry-point-missing-entry-point-assets-directory">Missing entry-point · missing entry point · assets directory</h3>
+<p>This usually appears during a Worker deployment. Wrangler is Cloudflare’s upload tool. It needs to know what to upload. Check that the starting folder contains the intended wrangler.jsonc, wrangler.json or wrangler.toml. For a static site, compare its assets directory with the finished folder. Some sites specify that folder in the deploy command instead. If you expected Pages, verify the project type before adding another command.</p>
+<h3 id="worker-name-name-in-your-wrangler-configuration">Worker name · name in your Wrangler configuration</h3>
+<p>Compare the Worker’s name in Cloudflare with <strong>name</strong> in the Wrangler file. For a simple Worker they should agree. The GitHub repository name can be different. If the deploy command contains <code>--env</code>, check that environment’s naming rules first.</p>
+<h3 id="build-token-deleted-or-rolled-account_id">Build token · deleted or rolled · account_id</h3>
+<p>A build token gives Cloudflare permission to publish. If the log says the token was deleted or replaced, ask the account owner to select a valid build token under the Worker’s <strong>Settings → Build</strong>. For an account mismatch, check which Cloudflare account owns the Worker. Never paste a token into GitHub or a support post.</p>
+<h3 id="timed-out-timeout-network-error">Timed out · timeout · network error</h3>
+<p>See which step was running. For a one-off download failure, check <a href="https://www.cloudflarestatus.com/">Cloudflare status</a> and retry the same revision once. If the same step repeatedly runs out of time, note the step and elapsed time. Repeated retries won’t explain it.</p>
+<h3 id="hydration-minify">Hydration · minify</h3>
+<p>Hydration makes parts of a loaded page interactive. Minifying makes files smaller. If the homepage itself gives 404, <a href="#homepage">check the address and upload first</a>. If the page opens and a button doesn’t work, the warning may matter. Save the exact wording and the name of the broken feature.</p>
+<p><a id="settings"></a></p>
+<h2 id="which-settings-should-i-be-looking-at">Which settings should I be looking at?</h2>
+<p>Open your project’s <strong>Settings</strong>. Look under <strong>Build</strong> for a Worker or <strong>Builds &amp; deployments</strong> for Pages. These are comparison values for a simple, static Astro site using npm. Keep working commands for custom projects.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Pages</th>
+<th>Worker</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Root directory, where the work starts</td>
+<td>Folder containing package.json</td>
+<td>Same, usually also contains Wrangler settings</td>
+</tr>
+<tr class="even">
+<td>Build command, what makes the pages</td>
+<td><code>npm run build</code></td>
+<td><code>npm run build</code></td>
+</tr>
+<tr class="odd">
+<td>Where finished files go</td>
+<td>Build output directory usually <code>dist</code></td>
+<td>Usually <code>./dist</code> in the Wrangler assets settings for this kit</td>
+</tr>
+<tr class="even">
+<td>Deploy command, what uploads them</td>
+<td>Pages handles this</td>
+<td>This kit uses <code>npx wrangler deploy</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example</strong> · If your project is in <code>website/package.json</code> and the finished file is <code>website/dist/index.html</code>, use <code>website</code> for the root and <code>dist</code> for the Pages output. Cloudflare already starts inside website. You don’t need to repeat it.</p>
+<p><a id="why"></a></p>
+<h2 id="i-only-changed-a-sentence.-how-could-it-break">I only changed a sentence. How could it break?</h2>
+<p>Saving a sentence can trigger the entire build again, including downloading tools and publishing the files. If the error happened during download, the build may never have read your sentence. If the error names the page and a line number, check the edit first. If it happened during upload, check the destination and permissions.</p>
+<p><a id="help"></a></p>
+<h2 id="i-still-need-help">I still need help</h2>
+<p>You can ask for help without sharing your repository. Copy the following and leave out anything private.</p>
+<pre><code>I use Pages / Workers / unsure.
+The homepage shows ...
+My latest attempt is missing / failed / succeeded.
+The first specific error says ...
+It happened while downloading / building / uploading / unsure.
+The last thing I changed was ...</code></pre>
+<p>Remove private addresses, account details, tokens and secrets. Keep the full log and screenshots private.</p>
+<p><a href="https://developers.cloudflare.com/pages/configuration/debugging-pages/">Cloudflare’s Pages troubleshooting</a> · <a href="https://developers.cloudflare.com/workers/ci-cd/builds/troubleshoot/">Worker troubleshooting</a> · <a href="https://developers.cloudflare.com/pages/configuration/build-configuration/">Pages settings</a> · <a href="https://developers.cloudflare.com/workers/ci-cd/builds/configuration/">Worker settings</a></p>
 <h1 id="get-one-page-online">Get one page online</h1>
-<p><strong>Already have a broken site?</strong> Start below. Keep your project and any commands you got working.<br />
+<p><strong>Already have a broken site?</strong> <a href="#what-do-you-see-in-cloudflare">Find your error message or symptom</a>. Keep your project and any commands you got working.<br />
 <strong>Starting fresh?</strong> <a href="#new">Make a new site</a> in your browser. No terminal required.<br />
 <strong>Already published?</strong> <a href="#edit">Change a sentence</a> · <a href="#faq">FAQ</a> · <a href="#tools">Optional Python tools</a></p>
 <h2 id="my-site-broke.-where-do-i-look-first">My site broke. Where do I look first?</h2>
 <ol type="1">
 <li>Open <a href="https://dash.cloudflare.com/">Cloudflare</a> → <strong>Workers &amp; Pages</strong> → your project. Copy the live address Cloudflare gives you. Open it in a private window. Keep the part through <code>.pages.dev</code> or <code>.workers.dev</code> and remove everything after it. That tests the front door.</li>
 <li>In GitHub, open the project, choose the branch you edited and click the file you changed. Are your words there? If you edited on your computer, <strong>commit</strong> saves a revision there. <strong>Push</strong> sends it to GitHub. In GitHub Desktop, click <strong>Push origin</strong> if offered.</li>
-<li>Find the short code beside that change in GitHub’s commit history, like <code>a81c2de</code>. In Cloudflare, look for the same code under <strong>Builds</strong> (Workers) or <strong>Deployments</strong> (Pages). A green check for yesterday’s change tells you nothing about today’s.</li>
+<li>Find the short code beside that change in GitHub’s commit history, like <code>a81c2de</code>. In Cloudflare, look for the same code under <strong>Deployments → View Build History</strong> (Workers) or <strong>Deployments</strong> (Pages). A green check for yesterday’s change tells you nothing about today’s.</li>
 </ol>
 <table>
 <colgroup>
@@ -48,7 +201,8 @@ body{font:17px/1.55 system-ui,sans-serif;color:#193833;background:#fffcf6;max-wi
 </tbody>
 </table>
 <p><strong>What happens between Save and seeing the page?</strong> GitHub holds the files you edit. Cloudflare takes a copy and runs Astro to make the finished pages. That’s the <em>build</em>. Cloudflare then puts the finished pages online. That’s the <em>deployment</em>. The last step can succeed even if you gave it the wrong folder.</p>
-<h2 id="new">Make a new site</h2>
+<p><a id="new"></a></p>
+<h2 id="make-a-new-site">Make a new site</h2>
 <p>Use this for a separate experiment. You’ll get one public page. You need a GitHub account, a Cloudflare account and the extracted ZIP on a computer. You can leave your domain and existing site alone.</p>
 <h3 id="put-the-files-on-github">1 · Put the files on GitHub</h3>
 <ol type="1">
@@ -111,15 +265,17 @@ body{font:17px/1.55 system-ui,sans-serif;color:#193833;background:#fffcf6;max-wi
 <li>Click <strong>Save and Deploy</strong>. Wait for success. Open the live <strong>workers.dev</strong> link Cloudflare provides. Bookmark it.</li>
 </ol>
 <p><strong>Checkpoint</strong> · You should see <strong>Your name here</strong> and a short paragraph. If you don’t, <a href="#get-one-page-online">start at the top</a>. Don’t add a custom domain yet.</p>
-<h3 id="edit">3 · Change a sentence</h3>
+<p><a id="edit"></a></p>
+<h3 id="change-a-sentence">3 · Change a sentence</h3>
 <ol type="1">
 <li>Go back to GitHub. Click <strong>home.txt</strong>, then the pencil. Replace the first line with your name or title. Put your introduction on the next line. A blank line starts another paragraph. Plain text works, including apostrophes and ampersands. Links won’t turn clickable automatically.</li>
 <li>For your first test, add a sentence you’ll recognize, like “I made this on Saturday.” Click <strong>Commit changes</strong>, give the change a short name and confirm on the production branch. If GitHub requires a pull request, merge it before expecting a live change.</li>
 <li>Watch for that change in Cloudflare. After it succeeds, refresh your bookmarked address and find the sentence. Remove it the same way.</li>
 </ol>
-<p><strong>That’s the whole routine.</strong> Next time, start at step 3. Edits you make on GitHub won’t update the ZIP on your computer.</p>
+<p><strong>That’s the whole routine.</strong> Next time, open home.txt on GitHub and click the pencil again. Edits you make on GitHub won’t update the ZIP on your computer.</p>
 <h2 id="faq">FAQ</h2>
-<h3 id="home">Home gives 404 even though the deployment succeeded</h3>
+<p><a id="home"></a></p>
+<h3 id="home-gives-404-even-though-the-deployment-succeeded">Home gives 404 even though the deployment succeeded</h3>
 <p>404 means the server couldn’t find a page at that address. For a basic static Astro site, check these in order. Change one thing at a time, save, then retry the build.</p>
 <ul>
 <li><strong>Source</strong> · In GitHub, look for <code>src/pages/index.astro</code> or another homepage such as <code>src/pages/index.md</code>. Capitalization matters. A file called <code>hello.astro</code> usually creates <code>/hello/</code>. It won’t give you a homepage on its own.</li>
@@ -154,8 +310,9 @@ body{font:17px/1.55 system-ui,sans-serif;color:#193833;background:#fffcf6;max-wi
 </tbody>
 </table>
 <p>If you see <code>output: 'server'</code>, a custom <code>outDir</code>, or a server entry point, your site may make pages on request or put them elsewhere. Preserve its configuration. The table assumes ordinary files prepared in advance.</p>
-<h3 id="failed">The new change failed. Which line matters?</h3>
-<p>On Pages, open <strong>Deployments → View details → Build log</strong>. On Workers, open <strong>Builds</strong> and select the failed attempt. Scroll up from the bottom past “command exited” to the first error that names a file, version or missing setting.</p>
+<p><a id="failed"></a></p>
+<h3 id="the-new-change-failed.-which-line-matters">The new change failed. Which line matters?</h3>
+<p>On Pages, open <strong>Deployments → View details → Build log</strong>. On Workers, open <strong>Deployments → View Build History</strong> and select the failed attempt. <a href="#what-do-you-see-in-cloudflare">Look up the error</a>. Scroll up from the bottom past “command exited” to the first error that names a file, version or missing setting.</p>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -194,10 +351,12 @@ body{font:17px/1.55 system-ui,sans-serif;color:#193833;background:#fffcf6;max-wi
 </tr>
 </tbody>
 </table>
-<h3 id="old">Old text, or Cloudflare didn’t try to publish</h3>
+<p><a id="old"></a></p>
+<h3 id="old-text-or-cloudflare-didnt-try-to-publish">Old text, or Cloudflare didn’t try to publish</h3>
 <p>Check the linked GitHub account and repository. Check <strong>Settings → Build</strong> on Workers or the branch controls under Pages settings. The production branch is the one that changes the public site. A preview can succeed without changing it. Check that automatic builds are enabled, that Cloudflare still has access to the repository and that any watch paths include the file you changed.</p>
 <p>If the correct revision is live, try a private window and compare the Cloudflare address with your own domain. A failed new build can leave the previous page online. Avoid clearing every cache as a first step.</p>
-<h3 id="address">Only one address fails</h3>
+<p><a id="address"></a></p>
+<h3 id="only-one-address-fails">Only one address fails</h3>
 <p>If the homepage works, try the exact path and capitalization created by Astro. This starter has only one page. If the Cloudflare address works but your own domain fails, check the domain attached to that project and its status in Cloudflare before editing any code. Don’t delete DNS records to experiment.</p>
 <h3 id="do-i-need-to-understand-hydration-or-minify">Do I need to understand “hydration” or “minify”?</h3>
 <p>Hydration makes parts of a page interactive after they appear. Minifying shrinks files, for instance by taking out extra spaces. This starter sends ordinary HTML and styling with no browser JavaScript. You can skip hydration warnings while looking for a missing homepage.</p>
@@ -212,7 +371,8 @@ GitHub branch and short commit code:
 Cloudflare commit code and result:
 Root, build command, output folder or deploy command:
 First specific error and two lines above it:</code></pre>
-<h2 id="tools">Optional Python tools</h2>
+<p><a id="tools"></a></p>
+<h2 id="optional-python-tools">Optional Python tools</h2>
 <p>Skip this section if the browser steps worked. Neither script publishes anything or needs an account password.</p>
 <p><strong>Open a terminal in astro-checkup-main</strong>, the folder containing check.py. Windows users can open that folder in File Explorer, type <code>cmd</code> in the address bar and press Enter. On a Mac open Terminal, type <code>cd</code> followed by a space, drag the astro-checkup-main folder into Terminal and press Return. On Linux open a terminal in the folder.</p>
 <table>

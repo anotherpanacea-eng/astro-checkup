@@ -60,5 +60,13 @@ class Checkup(unittest.TestCase):
         (self.root / "package.json").write_text("{neverprintthis")
         self.run_check(2, "line 1")
 
+    def test_custom_commands(self):
+        for command in ('echo "astro build"', 'astro build --outDir public-site'):
+            manifest = self.root / "package.json"
+            data = json.loads(manifest.read_text())
+            data["scripts"]["build"] = command
+            manifest.write_text(json.dumps(data))
+            self.run_check(1, "Custom build script")
+
     def test_starter(self):
         self.run_check(0, "point at dist", "worker", SCRIPT.parent / "site")
