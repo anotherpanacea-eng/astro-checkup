@@ -1,0 +1,249 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>First website | README and FAQ</title>
+<style>
+body{font:17px/1.55 system-ui,sans-serif;color:#193833;background:#fffcf6;max-width:47rem;margin:4rem auto;padding:0 5%}h1,h2,h3{line-height:1.18;letter-spacing:-.03em}h1{font:700 2.8em/1.05 Georgia,serif}h2{border-top:3px solid #b44a28;padding-top:1em;margin-top:2em}h3{margin-top:2em}a{color:#006761;text-underline-offset:3px}li{margin:.55em 0}table{border-collapse:collapse;font-size:.92em;width:100%}td,th{padding:.65em;text-align:left;vertical-align:top;border-bottom:1px solid #b7c9bf;overflow-wrap:anywhere}th{background:#173933;color:white}code,pre{background:#f2ede2;padding:.1em .2em;overflow-wrap:anywhere}pre{padding:1em;white-space:pre-wrap}pre code{padding:0}col{width:auto!important}html{scroll-padding-top:1rem}@media print{body{margin:0;font-size:11pt}tr,h3,h2{break-inside:avoid}h3,h2{break-after:avoid}}
+</style>
+<body><p><strong>Checking an existing site?</strong> Open README.md for the offline diagnostic, or follow the manual checks below.</p>
+<h1 id="get-one-page-online">Get one page online</h1>
+<p><strong>Already have a broken site?</strong> Start below. Keep your project and any commands you got working.<br />
+<strong>Starting fresh?</strong> <a href="#new">Make a new site</a> in your browser. No terminal required.<br />
+<strong>Already published?</strong> <a href="#edit">Change a sentence</a> · <a href="#faq">FAQ</a> · <a href="#tools">Optional Python tools</a></p>
+<h2 id="my-site-broke.-where-do-i-look-first">My site broke. Where do I look first?</h2>
+<ol type="1">
+<li>Open <a href="https://dash.cloudflare.com/">Cloudflare</a> → <strong>Workers &amp; Pages</strong> → your project. Copy the live address Cloudflare gives you. Open it in a private window. Keep the part through <code>.pages.dev</code> or <code>.workers.dev</code> and remove everything after it. That tests the front door.</li>
+<li>In GitHub, open the project, choose the branch you edited and click the file you changed. Are your words there? If you edited on your computer, <strong>commit</strong> saves a revision there. <strong>Push</strong> sends it to GitHub. In GitHub Desktop, click <strong>Push origin</strong> if offered.</li>
+<li>Find the short code beside that change in GitHub’s commit history, like <code>a81c2de</code>. In Cloudflare, look for the same code under <strong>Builds</strong> (Workers) or <strong>Deployments</strong> (Pages). A green check for yesterday’s change tells you nothing about today’s.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>What you find</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>No matching attempt</td>
+<td>Check the linked repository, branch and automatic builds. <a href="#old">Missing change</a></td>
+</tr>
+<tr class="even">
+<td>Failed</td>
+<td>Open that attempt. <a href="#failed">Find the useful error</a></td>
+</tr>
+<tr class="odd">
+<td>Success, but the front door gives 404</td>
+<td><a href="#home">Check the homepage</a></td>
+</tr>
+<tr class="even">
+<td>Front door works, another address fails</td>
+<td><a href="#address">Check the address</a></td>
+</tr>
+<tr class="odd">
+<td>Page opens with yesterday’s words</td>
+<td><a href="#old">Compare versions</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>What happens between Save and seeing the page?</strong> GitHub holds the files you edit. Cloudflare takes a copy and runs Astro to make the finished pages. That’s the <em>build</em>. Cloudflare then puts the finished pages online. That’s the <em>deployment</em>. The last step can succeed even if you gave it the wrong folder.</p>
+<h2 id="new">Make a new site</h2>
+<p>Use this for a separate experiment. You’ll get one public page. You need a GitHub account, a Cloudflare account and the extracted ZIP on a computer. You can leave your domain and existing site alone.</p>
+<h3 id="put-the-files-on-github">1 · Put the files on GitHub</h3>
+<ol type="1">
+<li><p>Extract the ZIP first. On Windows, right-click → <strong>Extract All</strong>. On Mac, double-click. Open <strong>astro-checkup-main → site</strong>. Leave the sample words alone for now.</p></li>
+<li><p>Sign in to <a href="https://github.com/new">GitHub</a>. Create a repository named <strong>little-site</strong>. A repository is the folder GitHub keeps for you. Choose <strong>Private</strong>. Leave README, license and .gitignore options off. Click <strong>Create repository</strong>. Your finished webpage will still be public.</p></li>
+<li><p>On the empty repository page, click <strong>uploading an existing file</strong>. Drag these <strong>six items together</strong> from inside <strong>site</strong> onto the browser window. Use a desktop browser and include the folder itself for <strong>src</strong>.</p>
+<ul>
+<li><strong>src</strong> (contains <strong>pages → index.astro</strong>)</li>
+<li><strong>home.txt</strong></li>
+<li><strong>package.json</strong></li>
+<li><strong>package-lock.json</strong></li>
+<li><strong>wrangler.jsonc</strong></li>
+<li><strong>tsconfig.json</strong></li>
+</ul></li>
+<li><p>Check that the upload list includes <strong>src/pages/index.astro</strong>. Click <strong>Commit changes</strong>. If asked, commit directly to the default branch. Write down its name, usually <strong>main</strong>.</p></li>
+</ol>
+<p><strong>Checkpoint</strong> · At the top of the GitHub project you should see <strong>home.txt</strong>, <strong>package.json</strong> and <strong>src</strong> alongside each other. If you see only a folder named <strong>site</strong>, use <code>site</code> for Root directory below. If you see only a ZIP, upload the extracted items now.</p>
+<h3 id="connect-cloudflare-once">2 · Connect Cloudflare once</h3>
+<ol type="1">
+<li>Sign in to the <a href="https://dash.cloudflare.com/">Cloudflare dashboard</a>. Choose your account → <strong>Workers &amp; Pages → Create application → GitHub</strong>. Choose the Worker route if offered a choice. If asked to choose a workers.dev subdomain, pick an available account nickname. It will appear in your public address.</li>
+<li>Authorize Cloudflare for <strong>Only select repositories</strong> and pick <strong>little-site</strong>. Confirm the installation if asked. Back in Cloudflare, select that repository and continue to setup.</li>
+<li>Expand advanced settings if needed. Use these values for this example. Leave other settings at their defaults.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Worker or project name</td>
+<td><code>little-site</code> exactly, matching wrangler.jsonc</td>
+</tr>
+<tr class="even">
+<td>Production branch</td>
+<td><code>main</code> or the branch you wrote down</td>
+</tr>
+<tr class="odd">
+<td>Root directory</td>
+<td>Leave at the repository root if package.json is visible there</td>
+</tr>
+<tr class="even">
+<td>Build command</td>
+<td><code>npm run build</code></td>
+</tr>
+<tr class="odd">
+<td>Deploy command</td>
+<td><code>npx wrangler deploy</code></td>
+</tr>
+</tbody>
+</table>
+<p>If you see <strong>Build output directory</strong> instead of <strong>Deploy command</strong>, you’re on the Pages setup screen. Go back to the Worker setup for this example. <a href="#home">Existing Pages sites</a> can stay on Pages.</p>
+<ol start="4" type="1">
+<li>Click <strong>Save and Deploy</strong>. Wait for success. Open the live <strong>workers.dev</strong> link Cloudflare provides. Bookmark it.</li>
+</ol>
+<p><strong>Checkpoint</strong> · You should see <strong>Your name here</strong> and a short paragraph. If you don’t, <a href="#get-one-page-online">start at the top</a>. Don’t add a custom domain yet.</p>
+<h3 id="edit">3 · Change a sentence</h3>
+<ol type="1">
+<li>Go back to GitHub. Click <strong>home.txt</strong>, then the pencil. Replace the first line with your name or title. Put your introduction on the next line. A blank line starts another paragraph. Plain text works, including apostrophes and ampersands. Links won’t turn clickable automatically.</li>
+<li>For your first test, add a sentence you’ll recognize, like “I made this on Saturday.” Click <strong>Commit changes</strong>, give the change a short name and confirm on the production branch. If GitHub requires a pull request, merge it before expecting a live change.</li>
+<li>Watch for that change in Cloudflare. After it succeeds, refresh your bookmarked address and find the sentence. Remove it the same way.</li>
+</ol>
+<p><strong>That’s the whole routine.</strong> Next time, start at step 3. Edits you make on GitHub won’t update the ZIP on your computer.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="home">Home gives 404 even though the deployment succeeded</h3>
+<p>404 means the server couldn’t find a page at that address. For a basic static Astro site, check these in order. Change one thing at a time, save, then retry the build.</p>
+<ul>
+<li><strong>Source</strong> · In GitHub, look for <code>src/pages/index.astro</code> or another homepage such as <code>src/pages/index.md</code>. Capitalization matters. A file called <code>hello.astro</code> usually creates <code>/hello/</code>. It won’t give you a homepage on its own.</li>
+<li><strong>Starting folder</strong> · Cloudflare should run from the folder containing the site’s <code>package.json</code>. If GitHub shows <code>blog/package.json</code>, the root is <code>blog</code>. If it’s at the top level, keep the default.</li>
+<li><strong>Finished folder</strong> · Look in the build log for <code>index.html</code> and the output location. The usual result is <code>dist/index.html</code>. You generally won’t see that file on GitHub. Astro generates it during the build.</li>
+<li><strong>Published folder</strong> · Compare your settings with the matching row below. Keep custom settings if your project builds elsewhere.</li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Project</th>
+<th>Where to check</th>
+<th>Ordinary static Astro setup</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pages · pages.dev</td>
+<td>Settings → Builds &amp; deployments or Build configuration</td>
+<td>Build <code>npm run build</code> and output directory <code>dist</code>. No separate Worker deploy command.</td>
+</tr>
+<tr class="even">
+<td>Worker · workers.dev</td>
+<td>Settings → Build and the repository’s Wrangler configuration</td>
+<td>This kit builds with <code>npm run build</code> and deploys with <code>npx wrangler deploy</code>. In wrangler.jsonc, <code>assets.directory</code> points to <code>./dist</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>If you see <code>output: 'server'</code>, a custom <code>outDir</code>, or a server entry point, your site may make pages on request or put them elsewhere. Preserve its configuration. The table assumes ordinary files prepared in advance.</p>
+<h3 id="failed">The new change failed. Which line matters?</h3>
+<p>On Pages, open <strong>Deployments → View details → Build log</strong>. On Workers, open <strong>Builds</strong> and select the failed attempt. Scroll up from the bottom past “command exited” to the first error that names a file, version or missing setting.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Words in the log</th>
+<th>First thing to check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cannot find package.json</td>
+<td>Is the root folder one level too high or low?</td>
+</tr>
+<tr class="even">
+<td>Missing script: build</td>
+<td>Open package.json. Look under scripts for a build entry, usually <code>"build": "astro build"</code>.</td>
+</tr>
+<tr class="odd">
+<td>Unsupported Node version</td>
+<td>Node is the program that runs Astro. For this kit use Node 24. If needed set the <strong>build</strong> variable <code>NODE_VERSION</code> to <code>24.24.0</code> and retry.</td>
+</tr>
+<tr class="even">
+<td>Missing entry-point or assets directory</td>
+<td>Worker setup. Check that wrangler.jsonc is beside package.json and that the build made dist.</td>
+</tr>
+<tr class="odd">
+<td>Worker name mismatch</td>
+<td>Match the name in wrangler.jsonc to the Worker name in Cloudflare.</td>
+</tr>
+<tr class="even">
+<td>A filename and line number</td>
+<td>Open that file in GitHub and compare the latest change with the last working version.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="old">Old text, or Cloudflare didn’t try to publish</h3>
+<p>Check the linked GitHub account and repository. Check <strong>Settings → Build</strong> on Workers or the branch controls under Pages settings. The production branch is the one that changes the public site. A preview can succeed without changing it. Check that automatic builds are enabled, that Cloudflare still has access to the repository and that any watch paths include the file you changed.</p>
+<p>If the correct revision is live, try a private window and compare the Cloudflare address with your own domain. A failed new build can leave the previous page online. Avoid clearing every cache as a first step.</p>
+<h3 id="address">Only one address fails</h3>
+<p>If the homepage works, try the exact path and capitalization created by Astro. This starter has only one page. If the Cloudflare address works but your own domain fails, check the domain attached to that project and its status in Cloudflare before editing any code. Don’t delete DNS records to experiment.</p>
+<h3 id="do-i-need-to-understand-hydration-or-minify">Do I need to understand “hydration” or “minify”?</h3>
+<p>Hydration makes parts of a page interactive after they appear. Minifying shrinks files, for instance by taking out extra spaces. This starter sends ordinary HTML and styling with no browser JavaScript. You can skip hydration warnings while looking for a missing homepage.</p>
+<h3 id="how-do-i-undo-a-bad-edit">How do I undo a bad edit?</h3>
+<p>For a text change, open <strong>home.txt → History</strong> in GitHub. Browse the file at the last good revision and copy its text. Return to the current branch, edit home.txt, paste the good text and commit. This keeps the history. For settings changes, take a screenshot before editing so you can put the previous values back.</p>
+<h3 id="what-should-i-send-someone-whos-helping">What should I send someone who’s helping?</h3>
+<p>Copy this, fill in the blanks and remove private details. Never send passwords, tokens or a whole settings dump.</p>
+<pre><code>Address I opened:
+What I expected / what appeared:
+Pages or Worker:
+GitHub branch and short commit code:
+Cloudflare commit code and result:
+Root, build command, output folder or deploy command:
+First specific error and two lines above it:</code></pre>
+<h2 id="tools">Optional Python tools</h2>
+<p>Skip this section if the browser steps worked. Neither script publishes anything or needs an account password.</p>
+<p><strong>Open a terminal in astro-checkup-main</strong>, the folder containing check.py. Windows users can open that folder in File Explorer, type <code>cmd</code> in the address bar and press Enter. On a Mac open Terminal, type <code>cd</code> followed by a space, drag the astro-checkup-main folder into Terminal and press Return. On Linux open a terminal in the folder.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Windows</th>
+<th>Mac or Linux</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Check Python</td>
+<td><code>py -3 --version</code></td>
+<td><code>python3 --version</code></td>
+</tr>
+<tr class="even">
+<td>Check a live page</td>
+<td><code>py -3 check.py</code></td>
+<td><code>python3 check.py</code></td>
+</tr>
+<tr class="odd">
+<td>Local preview</td>
+<td><code>py -3 preview.py</code></td>
+<td><code>python3 preview.py</code></td>
+</tr>
+</tbody>
+</table>
+<p>If the first command fails, install <a href="https://www.python.org/downloads/">Python 3</a> and reopen your terminal. Run one command at a time.</p>
+<p><strong>Check a live page</strong> · Paste a public URL, then a distinctive phrase from your latest paragraph. The script requests that page and follows redirects. The phrase stays on your computer. It checks the first 2 MB of HTML, ignoring case and extra spaces. It can’t see Cloudflare settings, run browser scripts or prove which revision is live. For repeat checks you can fill in ADDRESS and PHRASE between the quotes in check.py.</p>
+<p><strong>Local preview</strong> · Edit <strong>site/home.txt</strong> in a plain text editor and save as UTF-8. Use the included starter files only. Install <a href="https://nodejs.org/en/download">Node.js 24 LTS</a> with npm, reopen the terminal and run the preview command. It downloads packages into a temporary folder, builds a copy and opens the result in your browser. Press Enter in the terminal when done. Repeat after edits. For download errors check your connection and try again. For missing files, extract a fresh copy alongside yours. Keep your edited text. To publish, copy the words to GitHub as in <a href="#edit">step 3</a>.</p>
+<h3 id="reference-links">Reference links</h3>
+<p><a href="https://developers.cloudflare.com/workers/ci-cd/builds/">Connect GitHub to Workers</a> · <a href="https://developers.cloudflare.com/workers/ci-cd/builds/configuration/">Worker commands</a> · <a href="https://developers.cloudflare.com/pages/configuration/build-configuration/">Pages build settings</a> · <a href="https://developers.cloudflare.com/pages/configuration/debugging-pages/">Pages debugging</a> · <a href="https://docs.astro.build/en/basics/astro-pages/">Astro pages</a></p>
+</body></html>
