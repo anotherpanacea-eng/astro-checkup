@@ -1,0 +1,40 @@
+---
+import Book from '../layouts/Book.astro';
+import {catalog} from '../lib/book.mjs';
+const topics=[...new Set(catalog.map(x=>x.topic).filter(Boolean))].sort();
+---
+<Book title="Reference library">
+<div class="label">Search & browse</div><h1>Reference library</h1>
+<div class="filters">
+<input type="search" id="term" aria-label="Search entries" placeholder="Name, title or phrase"/>
+<select id="topic" aria-label="Filter by topic"><option value="">All topics</option>{topics.map(t=><option>{t}</option>)}</select>
+</div>
+<p id="count" aria-live="polite"></p>
+{catalog.map(c=><a class="result" href={c.url} data-topic={c.topic} data-text={c.text}><div class="label">{c.topic}</div><h2>{c.title}</h2><p>{c.excerpt}</p></a>)}
+<script>
+const term=document.querySelector<HTMLInputElement>('#term')!;
+const topic=document.querySelector<HTMLSelectElement>('#topic')!;
+const query=new URLSearchParams(location.search);
+term.value=query.get('q')||'';
+topic.value=query.get('topic')||'';
+document.querySelector<HTMLInputElement>('header input')!.value=term.value;
+const cards=document.querySelectorAll<HTMLAnchorElement>('a.result');
+function filter(){
+ const words=term.value.trim().toLowerCase().split(/\s+/);
+ let n=0;
+ for(const card of cards){
+   const haystack=(card.textContent+' '+card.dataset.text).toLowerCase();
+   card.hidden=!!(topic.value && topic.value!==card.dataset.topic)||!words.every(w=>haystack.includes(w));
+   if(!card.hidden)n++;
+ }
+ document.querySelector('#count')!.textContent=n?n+' of '+cards.length+(cards.length===1?' entry':' entries'):'No matches. Try fewer words or choose All topics.';
+ const params=new URLSearchParams();
+ if(term.value)params.set('q',term.value);
+ if(topic.value)params.set('topic',topic.value);
+ history.replaceState(null,'',location.pathname+(params.toString()?'?'+params:''));
+}
+term.addEventListener('input',filter);
+topic.addEventListener('change',filter);
+filter();
+</script>
+</Book>

@@ -1,0 +1,8 @@
+---
+import Book from '../../layouts/Book.astro';
+import {book,people} from '../../lib/book.mjs';
+---
+<Book title={book.directory}>
+<div class="label">Directory</div><h1>{book.directory}</h1>
+{people.map(p=><a class="result" href={p.url}><div class="label">{[p.topic,p.date].filter(Boolean).join(' · ')}</div><h2>{p.name}</h2><p>{p.summary}</p></a>)}
+</Book>

@@ -1,0 +1,8 @@
+Site name = Fieldnotes
+Collection = Political philosophy
+Headline = Who gets to rule?
+Introduction = Six philosophers, three questions and a reading list about what we owe each other. Start with a question or look up a thinker.
+Directory = Philosophers
+Entry = Philosopher
+Date label = Born
+Source label = Start with

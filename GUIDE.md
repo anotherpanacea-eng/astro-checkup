@@ -1,6 +1,8 @@
 # Get one page online
 
 **Already have a broken site?** [Find your error message or symptom](ERRORS.md). Keep your project and any commands you got working.\
+**Building a searchable collection?** [Open the Fieldnotes starter](fieldnotes/README.md).
+
 **Starting fresh?** [Make a new site](#new) in your browser. No terminal required.  
 **Already published?** [Change a sentence](#edit) · [FAQ](#faq) · [Optional Python tools](#tools)
 

@@ -1,0 +1,84 @@
+/* Change the colors here. Keep text dark enough to read on the paper. */
+:root {
+  --paper: #faf8f0;
+  --ink: #143c36;
+  --accent: #b84120;
+  --muted: #4a655b;
+  --line: #c9d0c4;
+  --wash: #e9efe6;
+  --serif: Georgia, 'Times New Roman', serif;
+}
+* {box-sizing:border-box}
+body {margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+a {color:inherit;text-underline-offset:4px}
+a:hover,article p a {color:var(--accent)}
+:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+.skip {position:absolute;top:-80px;background:white;padding:12px;z-index:2}
+.skip:focus {top:0}
+header,.shell {max-width:1300px;margin:auto;padding:0 4%}
+header,.brand,form,.row,.item,.filters {display:flex;align-items:center;gap:14px}
+header {height:84px;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand {font:bold 32px/1 var(--serif);letter-spacing:-1.5px;text-decoration:none}
+.brand svg {color:var(--accent);flex-shrink:0}
+input,select,button {color:inherit;background:transparent;border:1px solid var(--line);border-radius:4px;font:inherit;padding:10px 12px;min-width:0}
+button,select {cursor:pointer}
+form {width: min(40%,310px);position:relative}
+form input {padding-right:46px;font-size:15px;width:100%}
+form button {display:grid;place-items:center;position:absolute;right:0;border:0}
+#menu {display:none}
+.shell {display:grid;grid-template-columns:245px minmax(0,1fr)}
+nav {padding:40px 22px 40px 0;border-right:1px solid var(--line);font-size:15px;position:sticky;top:0;max-height:100vh;overflow:auto;align-self:start}
+nav a {display:block;text-decoration:none;padding:8px 12px;line-height:1.35}
+nav a:hover,nav a[aria-current] {background:var(--wash)}
+nav a[aria-current] {box-shadow:inset 3px 0 var(--accent);font-weight:650}
+.label,dt {font:700 12px/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
+nav .label {margin:30px 12px 8px}
+main {padding:clamp(32px,5vw,72px) 0 90px clamp(28px,5vw,74px)}
+.hero {display:grid;grid-template-columns:1fr 26%;align-items:center;gap:6%;padding-bottom:32px;border-bottom:1px solid var(--line)}
+.print {width:100%}
+h1,h2,h3,.item span,.cards strong {font:normal 32px/1.1 var(--serif);letter-spacing:-.035em;margin:0}
+h1 {font-size:clamp(44px,5vw,76px);margin:18px 0 28px}
+.lede {font:normal 23px/1.45 var(--serif);color:var(--muted);margin:0}
+.row,.item {justify-content:space-between}
+.row {margin:36px 0 18px}
+.row a,.back {font-size:14px;font-weight:600}
+.cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:14px}
+.cards a {border:1px solid var(--line);padding:19px;display:flex;flex-direction:column;gap:16px;text-decoration:none}
+.cards a:hover,.result:hover {background:var(--wash)}
+.cards strong {font-size:25px;flex:1}
+.cards a span:last-child {font-size:22px;color:var(--accent)}
+.item,.result {border-top:1px solid var(--line);padding:16px 0;text-decoration:none}
+.item span {font-size:23px}
+small,#count {color:var(--muted)}
+.result {display:block;padding:22px 0}
+[hidden]{display:none!important}
+.result h2 {margin:7px 0;font-size:28px}
+.result p {margin:0;color:var(--muted)}
+.filters input {flex:1}
+article {max-width:690px;font:21px/1.65 var(--serif)}
+article h2 {margin:1.5em 0 .4em}
+.back {display:inline-block;margin-bottom:36px;font-family:system-ui,sans-serif}
+dl {display:grid;grid-template-columns:auto 1fr;gap:10px 24px;align-items:baseline;border-block:1px solid var(--line);padding:20px 0;font:16px/1.5 system-ui,sans-serif}
+dd {margin:0}
+.transcript {white-space:pre-line}
+article pre, article table {display:block;overflow:auto}
+@media(max-width:850px){
+ .shell {display:block}
+ header {height:auto;flex-wrap:wrap;padding-block:16px;gap:12px}
+ form {order:3;width:100%}
+ #menu {display:block;font-size:14px}
+ nav {display:none;position:static;border:0;max-height:none;padding:14px 0}
+ nav.open {display:block}
+ main {padding:32px 0 60px}
+ .brand {font-size:27px;max-width:70%}
+}
+@media(max-width:540px){
+ .hero {display:block;position:relative}
+ .hero .label {max-width:75%;min-height:42px}
+ .print {position:absolute;right:0;top:-10px;width:52px}
+ .row h2 {font-size:27px}
+ .cards a {display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:16px}
+ .cards strong {font-size:22px}
+ .filters {align-items:stretch;flex-direction:column}
+ article,.lede {font-size:19px}
+}

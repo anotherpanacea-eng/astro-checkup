@@ -1,0 +1,1 @@
+{"name":"astro-fieldnotes","private":true,"type":"module","scripts":{"build":"astro build","dev":"astro dev","preview":"astro preview","test":"node --test tests/data.test.mjs"},"dependencies":{"astro":"7.5.3","csv-parse":"7.0.3","marked":"18.4.4","sanitize-html":"2.19.0","wrangler":"4.177.0"}}

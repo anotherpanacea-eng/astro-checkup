@@ -1,0 +1,23 @@
+---
+import Book from '../layouts/Book.astro';
+import {book,chapters,people} from '../lib/book.mjs';
+---
+<Book title={book.collection||'Overview'}>
+<section class="hero">
+<div><div class="label">{book.collection}</div>
+<h1>{book.heading}</h1><p class="lede">{book.intro}</p></div>
+<svg class="print" viewBox="0 0 240 270" aria-hidden="true">
+<circle cx="125" cy="101" r="86" fill="var(--accent)"/>
+<g stroke="var(--ink)" fill="var(--paper)" stroke-width="2">
+<path d="M67 129H182L194 253H56Z"/>
+{Array.from({length:10},(_,i)=><path d={'M'+(74+i*11)+' 138 L'+(64+i*13)+' 250'}/>)}
+<path d="M50 107H200V122H50Z M57 122H193V134H57Z M28 68H222V79H28Z M34 79H216V100H34Z"/>
+{[57,193].map(x=><g><circle cx={x} cy="105" r="26"/><circle cx={x} cy="105" r="19"/><circle cx={x} cy="105" r="12"/><circle cx={x} cy="105" r="5" fill="var(--ink)"/></g>)}
+{Array.from({length:7},(_,i)=><path d={'M'+(83+i*12)+' 83v15'}/>)}
+<path d="M28 254H222" stroke-width="4"/></g></svg>
+</section>
+<div class="row"><h2>Handbook</h2><a href="/library/">Search all →</a></div>
+<div class="cards">{chapters.map((c,i)=><a href={c.url}><span class="label">{String(i+1).padStart(2,'0')}</span><strong>{c.title}</strong><span aria-hidden="true">→</span></a>)}</div>
+<div class="row"><h2>{book.directory}</h2><a href="/people/">Browse all →</a></div>
+{people.slice(0,3).map(p=><a class="item" href={p.url}><span>{p.name}</span><small>{p.topic}</small></a>)}
+</Book>

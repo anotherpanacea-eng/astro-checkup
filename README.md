@@ -15,7 +15,14 @@
 
 **If you only changed a sentence**, [here’s how the site can break anyway](ERRORS.md#why).
 
-[Start a new site](GUIDE.md#new) · [FAQ](GUIDE.md#faq) · [Ask for help without sharing the repo](ERRORS.md#help) · [Download the kit](https://github.com/anotherpanacea-eng/astro-checkup/archive/refs/heads/main.zip)
+[FAQ](GUIDE.md#faq) · [Ask for help without sharing the repo](ERRORS.md#help) · [Download the kit](https://github.com/anotherpanacea-eng/astro-checkup/archive/refs/heads/main.zip)
+
+## Choose a website starter
+
+- **[One simple page](GUIDE.md#new)** — edit one text file in the [site](site/) folder.
+- **[Fieldnotes](fieldnotes/README.md)** — turn spreadsheet rows into profile pages, write chapters in Markdown and search the entire collection. [Download the interactive demo](https://github.com/anotherpanacea-eng/astro-checkup/raw/refs/heads/main/Fieldnotes-demo.html) and open it in a browser.
+
+If you connect a copy of this entire repository to Cloudflare, set **Root directory** to `fieldnotes` for the collection or `site` for the single page. Each folder contains a complete site.
 
 ## Optional Python check for an existing site
 

@@ -1,0 +1,14 @@
+---
+import Book from '../../layouts/Book.astro';
+import {book,people} from '../../lib/book.mjs';
+export function getStaticPaths(){return people.map(p=>({params:{slug:p.slug},props:{p}}))}
+const {p}=Astro.props;
+---
+<Book title={p.name}>
+<article><a class="back" href="/people/">← {book.directory}</a>
+<div class="label">{[book.entry,p.topic].filter(Boolean).join(' · ')}</div>
+<h1>{p.name}</h1><p class="lede">{p.summary}</p>
+<dl>{p.date&&<><dt>{book.date}</dt><dd>{p.date}</dd></>}{p.source&&<><dt>{book.source}</dt><dd>{p.source}</dd></>}</dl>
+{p.body.split(/\r?\n\s*\r?\n/).map(t=><p class="transcript">{t}</p>)}
+</article>
+</Book>

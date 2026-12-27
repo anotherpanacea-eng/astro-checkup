@@ -1,0 +1,11 @@
+---
+import Book from '../../layouts/Book.astro';
+import {chapters} from '../../lib/book.mjs';
+export function getStaticPaths(){return chapters.map((c,i)=>({params:{slug:c.slug},props:{c,i}}))}
+const {c,i}=Astro.props;
+const next=chapters[i+1];
+---
+<Book title={c.title}><article><div class="label">Handbook / {String(i+1).padStart(2,'0')}</div>
+<h1>{c.title}</h1><div set:html={c.html}/>
+{next&&<a class="item" href={next.url}>{next.title} →</a>}
+</article></Book>
